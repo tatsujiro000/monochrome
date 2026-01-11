@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>モノクローム設定</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: 'Meiryo', sans-serif;
+      font-size: 14px;
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .header img {
+      width: 24px;
+      height: 24px;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+    
+    .toggle-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: #2196F3;
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    
+    .whitelist-container {
+      margin-top: 15px;
+    }
+    
+    button {
+      padding: 8px 12px;
+      background-color: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+    
+    button:hover {
+      background-color: #e0e0e0;
+    }
+    
+    .whitelist-status {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #666;
+    }
+    
+    .divider {
+      height: 1px;
+      background-color: #e0e0e0;
+      margin: 10px 0;
+    }
+    
+    .footer {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="images/icon48.png" alt="モノクローム">
+      <h1>モノクローム</h1>
+    </div>
+    
+    <div class="toggle-container">
+      <span>グレースケールモード</span>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-monochrome">
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <div class="whitelist-container">
+      <div id="whitelist-controls">
+        <button id="toggle-whitelist">このサイトをホワイトリストに追加</button>
+        <div class="whitelist-status" id="whitelist-status"></div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      モノクローム v1.0
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html> 
